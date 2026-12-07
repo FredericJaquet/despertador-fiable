@@ -49,6 +49,7 @@
     <string name="start">Empezar</string>
     <string name="stop">Parar</string>
     <string name="minutes_value">%1$d minutos</string>
+    <string name="sleep_running">Se parará dentro de %1$d minutos</string>
     <string name="sleep_ends_at">Termina a las %1$s</string>
     <string name="sleep_sound">Sonido: %1$s</string>
     <string name="sleep_no_sound">ninguno (solo pausar la música de otras apps)</string>
