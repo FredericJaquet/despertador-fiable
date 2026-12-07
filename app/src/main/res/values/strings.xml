@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Despertador Fiable</string>
+    <string name="channel_ringing">Alarma sonando</string>
+    <string name="channel_missed">Alarmas no atendidas</string>
+    <string name="snooze">Posponer</string>
+    <string name="snooze_minutes">Posponer %1$d min</string>
+    <string name="dismiss">Apagar</string>
+    <string name="wake_up">¡Hora de levantarse!</string>
+    <string name="missed_title">Alarma no atendida</string>
+    <string name="next_alarm">Próxima alarma</string>
+    <string name="no_alarms">Sin alarmas activas</string>
+    <string name="no_alarms_hint">Pulsa + para crear tu primera alarma.</string>
+    <string name="in_time">Dentro de %1$d d %2$d h %3$d min</string>
+    <string name="settings">Ajustes</string>
+    <string name="add_alarm">Añadir alarma</string>
+    <string name="nap">Siesta</string>
+    <string name="sleep_timer">Temporizador para dormir</string>
+    <string name="skipping">Se saltará la del %1$s</string>
+    <string name="snoozed_until">Pospuesta hasta las %1$s</string>
+    <string name="skip_next">Saltar la próxima</string>
+    <string name="unskip">No saltar la próxima</string>
+    <string name="cancel_snooze">Cancelar posposición</string>
+    <string name="delete">Eliminar</string>
+    <string name="once">Una vez</string>
+    <string name="every_day">Todos los días</string>
+    <string name="weekdays">Lunes a viernes</string>
+    <string name="weekend">Fines de semana</string>
+    <string name="fix">Arreglar</string>
+    <string name="perm_notifications">Sin permiso de notificaciones no se puede mostrar la alarma.</string>
+    <string name="perm_exact">Falta el permiso de alarmas exactas: la alarma podría sonar con retraso.</string>
+    <string name="perm_fullscreen">Falta el permiso de pantalla completa: la alarma no aparecerá sobre la pantalla de bloqueo.</string>
+    <string name="perm_battery">La optimización de batería puede matar la app. Desactívala para esta app (y revisa los ajustes de batería del fabricante).</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="close">Cerrar</string>
+    <string name="label">Etiqueta</string>
+    <string name="repeat">Repetir</string>
+    <string name="sound">Sonido</string>
+    <string name="default_sound">Alarma del sistema</string>
+    <string name="tone">Tono</string>
+    <string name="music">Música…</string>
+    <string name="vibrate">Vibrar</string>
+    <string name="fade_in">Volumen progresivo: %1$d s</string>
+    <string name="snooze_length">Duración de la posposición: %1$d min</string>
+    <string name="ring_timeout">Parar si nadie responde tras: %1$d min</string>
+    <string name="min_volume">Volumen mínimo garantizado: %1$d %%</string>
+    <string name="min_volume_help">Si el volumen de alarma del móvil está más bajo, se sube mientras suena y luego se restaura. 0 = respetar el volumen del sistema.</string>
+    <string name="start">Empezar</string>
+    <string name="stop">Parar</string>
+    <string name="minutes_value">%1$d minutos</string>
+    <string name="sleep_ends_at">Termina a las %1$s</string>
+    <string name="sleep_sound">Sonido: %1$s</string>
+    <string name="sleep_no_sound">ninguno (solo pausar la música de otras apps)</string>
+    <string name="no_sound">Sin sonido</string>
+    <string name="sleep_help">El sonido baja poco a poco durante el último minuto. Al terminar se pausa también la música de otras apps.</string>
+</resources>
