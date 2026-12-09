@@ -10,9 +10,13 @@ import androidx.core.content.ContextCompat
 /** Recibe el disparo de AlarmManager y arranca el servicio que hace sonar la alarma. */
 class AlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != AlarmScheduler.ACTION_FIRE) return
         val id = intent.getIntExtra(AlarmScheduler.EXTRA_ID, -1)
         if (id < 0) return
+        if (intent.action == AlarmScheduler.ACTION_CANCEL_SNOOZE) {
+            AlarmScheduler.cancelSnooze(context, id)
+            return
+        }
+        if (intent.action != AlarmScheduler.ACTION_FIRE) return
         // Mantener la CPU despierta hasta que el servicio tome su propio wakelock.
         WakeLocks.acquireHandoff(context)
         val svc = Intent(context, AlarmService::class.java)

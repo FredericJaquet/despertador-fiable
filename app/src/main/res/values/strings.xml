@@ -21,6 +21,8 @@
     <string name="skip_next">Saltar la próxima</string>
     <string name="unskip">No saltar la próxima</string>
     <string name="cancel_snooze">Cancelar posposición</string>
+    <string name="cancel_snooze_short">Cancelar</string>
+    <string name="channel_snoozed">Alarmas pospuestas</string>
     <string name="delete">Eliminar</string>
     <string name="once">Una vez</string>
     <string name="every_day">Todos los días</string>

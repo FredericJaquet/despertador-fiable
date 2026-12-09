@@ -145,9 +145,9 @@ private fun MainScreen() {
                         val next = if (skip) AlarmTime.nextOccurrence(alarm, System.currentTimeMillis()) ?: 0L else 0L
                         repo.save(alarm.copy(skipAt = next)); refresh()
                     },
-                    onCancelSnooze = { repo.save(alarm.copy(snoozeUntil = 0L)); refresh() },
+                    onCancelSnooze = { AlarmScheduler.cancelSnooze(context, alarm.id); refresh() },
                     onDelete = {
-                        AlarmScheduler.cancel(context, alarm.id); repo.delete(alarm.id); refresh()
+                        AlarmScheduler.cancel(context, alarm.id); AlarmScheduler.hideSnoozeNotification(context, alarm.id); repo.delete(alarm.id); refresh()
                     }
                 )
             }
@@ -221,9 +221,13 @@ private fun AlarmCard(
                 if (alarm.skipAt > now) Text(
                     stringResource(R.string.skipping, DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(alarm.skipAt))),
                     color = MaterialTheme.colorScheme.tertiary, style = MaterialTheme.typography.bodySmall)
-                if (alarm.snoozeUntil > now) Text(
-                    stringResource(R.string.snoozed_until, DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(alarm.snoozeUntil))),
-                    color = MaterialTheme.colorScheme.tertiary, style = MaterialTheme.typography.bodySmall)
+                if (alarm.snoozeUntil > now) Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        stringResource(R.string.snoozed_until, DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(alarm.snoozeUntil))),
+                        color = MaterialTheme.colorScheme.tertiary, style = MaterialTheme.typography.bodyMedium)
+                    Spacer(Modifier.width(8.dp))
+                    FilledTonalButton(onClick = onCancelSnooze) { Text(stringResource(R.string.cancel_snooze_short)) }
+                }
             }
             if (!alarm.isNap) Switch(checked = alarm.enabled, onCheckedChange = onToggle)
             Box {

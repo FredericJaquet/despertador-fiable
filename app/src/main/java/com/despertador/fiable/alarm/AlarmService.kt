@@ -50,6 +50,7 @@ class AlarmService : Service() {
         const val ACTION_DISMISS = "dismiss"
         const val CHANNEL_RINGING = "ringing"
         const val CHANNEL_MISSED = "missed"
+        const val CHANNEL_SNOOZED = "snoozed"
         private const val NOTIF_ID = 1001
 
         private val _ringing = MutableStateFlow<Alarm?>(null)
@@ -70,6 +71,10 @@ class AlarmService : Service() {
                     setBypassDnd(true)
                     lockscreenVisibility = Notification.VISIBILITY_PUBLIC
                 }
+            )
+            nm.createNotificationChannel(
+                NotificationChannel(CHANNEL_SNOOZED, context.getString(R.string.channel_snoozed),
+                    NotificationManager.IMPORTANCE_LOW)
             )
             nm.createNotificationChannel(
                 NotificationChannel(CHANNEL_MISSED, context.getString(R.string.channel_missed),
@@ -107,6 +112,7 @@ class AlarmService : Service() {
         // startForeground SIEMPRE primero: si no, Android mata la app a los pocos segundos.
         goForeground(alarm ?: Alarm(id = id))
         WakeLocks.releaseHandoff()
+        AlarmScheduler.hideSnoozeNotification(this, id)
         if (alarm == null) { stopEverything(); return }
 
         // Si ya sonaba otra, se silencia esa (queda como "apagada").
@@ -145,6 +151,7 @@ class AlarmService : Service() {
         val until = System.currentTimeMillis() + a.snoozeMinutes * 60_000L
         repo.save((repo.get(a.id) ?: a).copy(snoozeUntil = until))
         AlarmScheduler.rescheduleAll(this)
+        AlarmScheduler.showSnoozeNotification(this, a, until)
         current = null
         stopEverything()
     }
