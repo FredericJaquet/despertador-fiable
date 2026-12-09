@@ -12,8 +12,21 @@ android {
         applicationId = "com.despertador.fiable"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        // En GitHub Actions cada compilación tiene un número mayor, para poder actualizar encima.
+        val build = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+        versionCode = build
+        versionName = "1.$build"
+    }
+
+    // Clave fija: así cada APK nuevo se puede instalar encima del anterior.
+    // (Es una clave de depuración, sin valor secreto; para publicar en Play Store haría falta otra.)
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {
